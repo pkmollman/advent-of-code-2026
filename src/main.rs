@@ -24,8 +24,16 @@ fn day_1_1() {
     pairs.sort_by_key(|&(_, count)| Reverse(count));
 
     let result: i32 = pairs.iter().take(3)
-    .map(|&(num, _)| num)
-    .product();
+        .map(|&(num, _)| num)
+        .product();
 
     println!("Day 1 A 1: {result}")
+
+    pairs.sort_by_key(|&(_, count)| count);
+
+    let result: i32 = pairs.iter().take(3)
+        .map(|&(num, _)| num)
+        .product();
+
+    println!("Day 1 A 2: {result}")
 }
