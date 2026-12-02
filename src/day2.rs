@@ -20,18 +20,21 @@ pub fn do_it() {
     let mut total: usize = 0;
 
     for cc in chars {
-        cursor += 1;
-        counter += 1;
-        match cycle.get(cursor % (cycle.len() + 1)) {
-            Some(c) => {
-                println!("c: {c} cc: {cc}");
-                if c == &cc {
-                    println!("found: {c} {cc} {counter}");
-                    total += counter;
-                    counter = 0;
+        let stotal = total;
+        while total == stotal {
+            cursor += 1;
+            counter += 1;
+            match cycle.get(cursor % (cycle.len() + 1)) {
+                Some(c) => {
+                    println!("c: {c} cc: {cc}");
+                    if c == &cc {
+                        println!("found: {c} {cc} {counter}");
+                        total += counter;
+                        counter = 0;
+                    }
                 }
+                None => {}
             }
-            None => {}
         }
     }
 
