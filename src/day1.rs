@@ -2,7 +2,6 @@ use std::collections::HashMap;
 use std::fs;
 use std::cmp::Reverse;
 
-
 pub fn do_it() {
     let nums: Vec<i32> = fs::read_to_string("inputs/1")
         .unwrap()
