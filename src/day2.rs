@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use std::fs;
 
 pub fn do_it() {
-    let cycle = vec!['r', 'o', 'y', 'g', 'b'];
+    let cycle = vec!['r', 'o', 'y', 'g', 'b', 'v'];
 
     let chars: Vec<char> = fs::read_to_string("inputs/2")
         .unwrap()
