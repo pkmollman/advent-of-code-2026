@@ -1,5 +1,5 @@
 // use std::cmp::Reverse;
-// use std::collections::HashMap;
+use std::collections::HashMap;
 use std::fs;
 
 pub fn do_it() {
@@ -33,13 +33,13 @@ pub fn do_it() {
 
     println!("Day 2 A 1: {total}");
 
-    //     let mut tracker: HashMap<i32, usize> = HashMap::new();
-    //
-    //     for &num in &nums {
-    //         *tracker.entry(num).or_insert(0) += 1;
-    //     }
-    //
-    //     let mut pairs: Vec<(i32, usize)> = tracker.into_iter().collect();
+    let mut tracker: HashMap<char, usize> = HashMap::new();
+    
+    for &cc in &chars {
+        *tracker.entry(cc).or_insert(0) += 1;
+    }
+
+    let mut pairs: Vec<(char, usize)> = tracker.into_iter().collect();
     //
     //     pairs.sort_by_key(|&(_, count)| Reverse(count));
     //
