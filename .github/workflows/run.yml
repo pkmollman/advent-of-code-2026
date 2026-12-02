@@ -1,0 +1,8 @@
+name: run
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: run
+        run: cargo run
