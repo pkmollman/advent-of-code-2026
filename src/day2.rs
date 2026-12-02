@@ -24,7 +24,7 @@ pub fn do_it() {
         while total == stotal {
             cursor += 1;
             counter += 1;
-            match cycle.get(cursor % (cycle.len() + 1)) {
+            match cycle.get(cursor % cycle.len()) {
                 Some(c) => {
                     println!("c: {c} cc: {cc}");
                     if c == &cc {
