@@ -1,0 +1,58 @@
+use std::cmp::Reverse;
+use std::collections::HashMap;
+use std::fs;
+
+pub fn do_it() {
+    let cycle = vec!['r', 'o', 'y', 'g', 'b'];
+
+    let chars: Vec<char> = fs::read_to_string("inputs/2")
+        .unwrap()
+        .lines()
+        .nth(0)
+        .unwrap()
+        .chars()
+        .into_iter()
+        .map(|c| c)
+        .collect();
+
+    let mut cursor: usize = 0;
+    let mut counter: usize = 0;
+    let mut total: usize = 0;
+
+    for cc in chars {
+        cursor += 1;
+        counter += 1;
+        match cycle.get(cursor % (cycle.len() + 1)) {
+            Some(c) => {
+                println!("c: {c} cc: {cc}");
+                if c == &cc {
+                    println!("found: {c} {cc} {counter}");
+                    total += counter;
+                    counter = 0;
+                }
+            }
+            None => {}
+        }
+    }
+
+    println!("Day 2 A 1: {total}");
+
+    //     let mut tracker: HashMap<i32, usize> = HashMap::new();
+    //
+    //     for &num in &nums {
+    //         *tracker.entry(num).or_insert(0) += 1;
+    //     }
+    //
+    //     let mut pairs: Vec<(i32, usize)> = tracker.into_iter().collect();
+    //
+    //     pairs.sort_by_key(|&(_, count)| Reverse(count));
+    //
+    //     let result: i32 = pairs.iter().take(3).map(|&(num, _)| num).product();
+    //
+    //
+    //     pairs.sort_by_key(|&(_, count)| count);
+    //
+    //     let result: i32 = pairs.iter().take(3).map(|&(num, _)| num).product();
+    //
+    //     println!("Day 2 A 2: {result}");
+}
