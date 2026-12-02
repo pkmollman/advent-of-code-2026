@@ -26,9 +26,7 @@ pub fn do_it() {
             counter += 1;
             match cycle.get(cursor % cycle.len()) {
                 Some(c) => {
-                    println!("c: {c} cc: {cc}");
                     if c == &cc {
-                        println!("found: {c} {cc} {counter}");
                         total += counter;
                         counter = 0;
                     }
