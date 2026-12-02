@@ -24,14 +24,9 @@ pub fn do_it() {
         while total == stotal {
             cursor += 1;
             counter += 1;
-            match cycle.get(cursor % cycle.len()) {
-                Some(c) => {
-                    if c == &cc {
-                        total += counter;
-                        counter = 0;
-                    }
-                }
-                None => {}
+            if &cc == cycle.get(cursor % cycle.len()).unwrap() {
+                total += counter;
+                counter = 0;
             }
         }
     }
